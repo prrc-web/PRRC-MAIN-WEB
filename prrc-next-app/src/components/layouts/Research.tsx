@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import ResearchHeader from '../headers/ResearchHeaders';
 import ResearchGroupCards from '../ResearchGroups/ResearchGroupCards';
 import ResearchSearch from '../ResearchGroups/ResearchSearch';
@@ -6,10 +6,21 @@ import ResearchTagFilter from '../ResearchGroups/ResearchTagFilter';
 import { RESEARCH_GROUPS } from '../../data/researchGroups';
 import { RESEARCH_TAGS } from '../../data/researchTags';
 import { searchResearchGroups } from '../../lib/searchResearchGroups';
+import { takeSlideEnter } from '../../lib/pageSlide';
 
 export default function Research() {
   const [query, setQuery] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+  // Arrival animation. The group page's back link leaves a flag behind
+  // (lib/pageSlide.ts); if it is set, this page slides in from the left so the
+  // two halves read as one rightward push. Nothing is set on a normal visit,
+  // a refresh or a deep link, so the page simply renders.
+  const [isArriving, setIsArriving] = useState(false);
+
+  useEffect(() => {
+    if (takeSlideEnter()) setIsArriving(true);
+  }, []);
 
   // Client-side on purpose: nine groups is a few kB, so filtering in memory is
   // instant and needs no endpoint, debounce or loading state. When the corpus
@@ -40,7 +51,13 @@ export default function Research() {
     // Page shell is transparent on purpose: the Ore Blue + topography canvas
     // is painted once, globally, on <body> (styles/globals.css). An opaque
     // bg-oreBlue here would hide it while looking identical.
-    <div className="min-h-screen bg-transparent">
+    <div
+      className={`min-h-screen bg-transparent${isArriving ? ' animate-slide-in-left' : ''}`}
+      // Only the shell's own animation ends the arrival; child animations
+      // (the wave loops in the hero) bubble their animationend events up here.
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) setIsArriving(false);
+      }}>
       <ResearchHeader />
 
       <div className="mx-auto mt-20 w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">

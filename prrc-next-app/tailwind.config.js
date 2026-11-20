@@ -48,11 +48,25 @@ module.exports = {
         'wave-2': 'moveWave 29s linear infinite',
         'wave-3': 'moveWave 33s linear infinite',
         'wave-4': 'moveWave 37s linear infinite',
+        // Directional page transition (see lib/pageSlide.ts). The outgoing
+        // page drifts right and dims; the incoming one arrives from the left
+        // already part-lit, so the two halves meet at 0.25 opacity instead of
+        // fading to nothing and flashing an empty band between routes.
+        'slide-out-right': 'slideOutRight 150ms cubic-bezier(0.4, 0, 1, 1) both',
+        'slide-in-left': 'slideInLeft 200ms cubic-bezier(0, 0, 0.2, 1) both',
       },
       keyframes: {
         moveWave: {
           '0%': { transform: 'translateX(-140%)' },
           '100%': { transform: 'translateX(240%)' },
+        },
+        slideOutRight: {
+          '0%': { transform: 'translateX(0)', opacity: '1' },
+          '100%': { transform: 'translateX(8%)', opacity: '0.25' },
+        },
+        slideInLeft: {
+          '0%': { transform: 'translateX(-5%)', opacity: '0.25' },
+          '100%': { transform: 'translateX(0)', opacity: '1' },
         },
       },
     },

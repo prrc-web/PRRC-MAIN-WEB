@@ -2,6 +2,7 @@ import React from 'react';
 import type { ResearchGroup } from '../../data/researchGroups';
 import ResearchGroupHeader from '../headers/ResearchGroupHeader';
 import SectionHeading from '../ResearchGroups/SectionHeading';
+import { GROUP_PAGE_ID } from '../../lib/pageSlide';
 
 interface ResearchGroupPageProps {
   group: ResearchGroup;
@@ -22,7 +23,9 @@ interface ResearchGroupPageProps {
 const ResearchGroupPage = ({ group }: ResearchGroupPageProps) => {
   return (
     // Transparent shell — the Ore Blue + topography canvas lives on <body>.
-    <div className="min-h-screen bg-transparent">
+    // The id is the handle SlideBackLink animates on its way out; keep it on
+    // the outermost element so the whole page moves as one.
+    <div id={GROUP_PAGE_ID} className="min-h-screen bg-transparent">
       {/* SECTION 1 of 4 */}
       <ResearchGroupHeader title={group.title} mission={group.description} />
 

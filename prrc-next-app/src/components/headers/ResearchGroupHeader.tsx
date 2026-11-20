@@ -1,6 +1,6 @@
 import React from 'react';
-import Link from 'next/link';
 import TopoField from '../backgrounds/TopoField';
+import SlideBackLink from '../navigation/SlideBackLink';
 
 /**
  * SECTION 1 of 4 — group hero. Same plumbing as the research-groups index
@@ -42,12 +42,14 @@ const ResearchGroupHeader = ({ title, mission }: ResearchGroupHeaderProps) => {
       <div className="relative z-20 mx-auto w-screen max-w-7xl px-4 pb-16 pt-40 sm:px-6 sm:pb-24 sm:pt-52 lg:px-8 lg:py-32">
         <div className="flex flex-col items-start justify-center gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
           <div className="w-full min-w-0 max-w-prose text-left">
-            <Link
+            {/* Slides this page right before navigating, so landing back on
+                the index is legible as a page change rather than a repaint. */}
+            <SlideBackLink
               href="/ResearchPage"
               className="type-subheader inline-flex items-center gap-2 text-sm text-gray-300 transition-colors hover:text-whiteSands">
               <span aria-hidden="true">&larr;</span>
               All research groups
-            </Link>
+            </SlideBackLink>
 
             {/* Title role: 500 Medium, all caps, tracked. */}
             <p className="type-title mt-6 text-sm tracking-widest text-white sm:text-base">

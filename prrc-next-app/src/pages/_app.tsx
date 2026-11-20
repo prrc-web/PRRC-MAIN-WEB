@@ -32,7 +32,16 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <div className={`${montserrat.variable} ${montserrat.className}`}>
       <Navbar />
-      <Component {...pageProps} />
+      {/* overflow-x-clip: the page transition slides content sideways (see
+          lib/pageSlide.ts), and a transformed full-width box would otherwise
+          add scrollable overflow on the right for the length of the animation
+          — a horizontal scrollbar flash on every back-navigation. `clip`
+          rather than `hidden` so no scroll container is created and nothing
+          else about the page's box structure changes. Vertical overflow is
+          untouched. */}
+      <div className="overflow-x-clip">
+        <Component {...pageProps} />
+      </div>
       <Footer />
     </div>
   );
