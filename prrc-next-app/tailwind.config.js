@@ -27,6 +27,12 @@ module.exports = {
         monochrome2: '#bcceff',
         switch1: '#daf7f4',
         switch2: '#2d928d',
+        // Accessibility variant of switch2 for TEXT on light surfaces.
+        // #2d928d is 3.26:1 on White Sands and fails WCAG AA for body text;
+        // #247571 is 4.73:1 on White Sands and 5.44:1 on pure white.
+        // Keep switch2 for non-text brand accents (borders, rules, icons) and
+        // for text sitting on the dark scrims, where it still reads.
+        'switch2-dark': '#247571',
 
         // --- brand palette (Dory, 2026-10-15) ---
         // Any utility works: bg-techieBlue, text-whiteSands, border-quantumBlue,

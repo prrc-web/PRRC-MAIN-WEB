@@ -225,11 +225,15 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 border-t border-gray-100 pt-6 sm:flex sm:items-center sm:justify-between">
-          <p className="text-center text-sm text-gray-500 sm:text-left">
+          {/* gray-500 is 3.67:1 on the gray-900 footer — under AA for text.
+              gray-400 is 6.99:1 and still reads as secondary next to the links. */}
+          <p className="text-center text-sm text-gray-400 sm:text-left">
             Copyright &copy; 2025. All rights reserved.
           </p>
 
-          <ul className="mt-4 flex justify-center gap-6 sm:mt-0 sm:justify-start">
+          {/* pr keeps the badge clear of the fixed accessibility button that
+              sits above the bottom-right corner of the viewport. */}
+          <ul className="mt-4 flex justify-center gap-6 sm:mt-0 sm:justify-start sm:pr-20">
             <li>
               <a
                 href="nmt.edu"

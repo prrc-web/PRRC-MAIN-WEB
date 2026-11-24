@@ -4,6 +4,7 @@ import { Montserrat } from 'next/font/google';
 import '../styles/globals.css';
 import Navbar from '../components/dashboard/Navbar';
 import Footer from '../components/dashboard/Footer';
+import AccessibilityPanel from '../components/accessibility/AccessibilityPanel';
 
 /**
  * Global typeface — Montserrat, replacing Times New Roman.
@@ -43,6 +44,9 @@ export default function App({ Component, pageProps }: AppProps) {
         <Component {...pageProps} />
       </div>
       <Footer />
+      {/* Site-wide: theme, reduced motion and text size. State lives on <html>,
+          so every page picks the settings up without prop drilling. */}
+      <AccessibilityPanel />
     </div>
   );
 }
