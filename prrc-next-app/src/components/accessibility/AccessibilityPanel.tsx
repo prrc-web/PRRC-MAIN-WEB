@@ -162,7 +162,7 @@ export default function AccessibilityPanel() {
           aria-label="Accessibility Settings"
           aria-modal="false"
           tabIndex={-1}
-          className="fixed bottom-20 right-5 z-[60] max-h-[calc(100vh-7rem)] w-80 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-xl border border-cloudCircuit/60 bg-oreBlue p-5 text-whiteSands shadow-2xl outline-none">
+          className="fixed bottom-20 right-5 z-[60] max-h-[calc(100vh-7rem)] w-80 max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-xl border border-cloudCircuit/60 bg-oreBlue p-5 text-whiteSands shadow-2xl outline-none [color-scheme:dark]">
           <div className="flex items-start justify-between gap-4">
             <h2 className="type-header text-lg text-whiteSands">
               Accessibility settings
