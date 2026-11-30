@@ -1,10 +1,11 @@
 /**
- * The nine research groups.
+ * The research groups, in display order.
  *
  * Transcribed from the block that had been commented out in
  * `components/layouts/Research.tsx`, so the wording is PRRC's own copy, not
- * rewritten. The live page was rendering nine empty placeholder cards before
- * this module existed; it now renders these eight.
+ * rewritten. The live page renders whatever this array holds: the index count,
+ * the cards, the tag chips and every `/ResearchPage/[slug]` route all derive
+ * from it.
  *
  * DRAFT DATA — the real home for this is a Payload `research-groups` collection
  * (see specs/assessment-future-improvements.md §9.1). This module exists so the
@@ -37,24 +38,6 @@ export interface ResearchGroup {
 const FILLER_IMAGE = '/PRRClogolightoldtransparent.png';
 
 export const RESEARCH_GROUPS: ResearchGroup[] = [
-  {
-    slug: 'advanced-materials',
-    title: 'Advanced Materials in Hydrocarbon Production',
-    leadScientist: '',
-    description:
-      'Advanced materials (AM) involve engineering properties of existing materials for improved performance, with examples like titanium and carbon fiber. Nanotechnology, focusing on dimensions of 1 to 100 nanometers, is a crucial aspect of AM research, allowing for the manipulation of materials at the nanoscale for enhanced properties and applications in hydrocarbon recovery technologies.',
-    imageUrl: FILLER_IMAGE,
-    tagSlugs: ['advanced-materials', 'oil-gas'],
-    keywords: [
-      'nanotechnology',
-      'nanoparticles',
-      'nanomaterials',
-      'nanoscale',
-      'carbon fiber',
-      'titanium',
-      'materials',
-    ],
-  },
   {
     slug: 'asp',
     title: 'Alkali Surfactant Polymers (ASP)',
@@ -102,35 +85,31 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     ],
   },
   {
-    // PLACEHOLDER RECORD — Dory has no GREAT copy yet. The card, the route and
-    // the group page all derive from this entry, so filling in `description`,
-    // `leadScientist` and `keywords` is the only change needed once it arrives.
-    // No keywords on purpose: inventing jargon would make GREAT match searches
-    // it has no claim to.
-    slug: 'great',
-    title: 'GREAT',
-    leadScientist: '',
+    slug: 'industry-services',
+    title: 'Industry Services',
+    leadScientist: 'George El-Kaseeh',
+    // PLACEHOLDER COPY — the split from ISOG left this half without a blurb.
+    // Filling in `description` and `keywords` is the only change needed once
+    // Dory supplies it.
     description:
-      'A research group at the PRRC. Its overview, personnel and current projects will be published here as the group provides them.',
-    imageUrl: FILLER_IMAGE,
-    tagSlugs: ['critical-minerals-mining', 'energy-systems-grid', 'geothermal-energy'],
-    keywords: [],
-  },
-  {
-    slug: 'isog',
-    title: 'Industry Service & Outreach Group (ISOG)',
-    leadScientist: '',
-    description:
-      'Makes public data available in intuitive and user-friendly formats and works with other organizations to provide information about new or under-used technologies available to the independent oil and gas community.',
+      'A research group at the PRRC. Its overview and current projects will be published here as the group provides them.',
     imageUrl: FILLER_IMAGE,
     tagSlugs: [
-      'outreach-technology-transfer',
       'energy-systems-grid',
       'critical-minerals-mining',
-      'energy-policy-economics',
       'geothermal-energy',
       'renewable-energy',
     ],
+    keywords: ['industry services', 'industry service'],
+  },
+  {
+    slug: 'outreach-and-education',
+    title: 'Outreach and Education',
+    leadScientist: 'Jennifer Raney',
+    description:
+      'Makes public data available in intuitive and user-friendly formats and works with other organizations to provide information about new or under-used technologies available to the independent oil and gas community.',
+    imageUrl: FILLER_IMAGE,
+    tagSlugs: ['outreach-technology-transfer', 'energy-policy-economics'],
     keywords: [
       'public data',
       'ISOG',
