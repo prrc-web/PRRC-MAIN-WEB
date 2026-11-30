@@ -215,7 +215,6 @@ const topoFieldSource = `<!DOCTYPE html>
                 precision highp float;
                 uniform vec2 u_resolution;
                 uniform float u_time;
-                uniform float u_dpr;
 
                 vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
                 float snoise(vec2 v){
@@ -239,14 +238,6 @@ const topoFieldSource = `<!DOCTYPE html>
                     vec2 st = gl_FragCoord.xy / u_resolution.xy;
                     st.x *= u_resolution.x / u_resolution.y;
 
-                    // 1px physical grid rendering
-                    float gridSize = 48.0 * u_dpr;
-                    vec2 gridSt = gl_FragCoord.xy / gridSize;
-                    vec2 gridFract = fract(gridSt);
-                    float lineThickness = 1.0 / gridSize;
-                    float gridLines = step(1.0 - lineThickness, gridFract.x) + step(1.0 - lineThickness, gridFract.y);
-                    gridLines = clamp(gridLines, 0.0, 1.0) * 0.12; 
-
                     // Ultra-thin Topographic Lines
                     float noiseScale = 1.4;
                     vec2 noisePos = st * noiseScale + vec2(u_time * 0.015, u_time * 0.025);
@@ -259,7 +250,6 @@ const topoFieldSource = `<!DOCTYPE html>
                     float topoLines = smoothstep(0.02, 0.00, triangleWave) * 0.45;
 
                     vec3 color = vec3(0.0);
-                    color += vec3(1.0) * gridLines;
                     color += vec3(1.0) * topoLines;
 
                     gl_FragColor = vec4(color, 1.0);
@@ -291,7 +281,6 @@ const topoFieldSource = `<!DOCTYPE html>
 
             const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
             const timeLocation = gl.getUniformLocation(program, "u_time");
-            const dprLocation = gl.getUniformLocation(program, "u_dpr");
 
             function resizeCanvas() {
                 const dpr = window.devicePixelRatio || 1;
@@ -299,7 +288,11 @@ const topoFieldSource = `<!DOCTYPE html>
                 canvas.height = window.innerHeight * dpr;
                 gl.viewport(0, 0, canvas.width, canvas.height);
                 gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
-                gl.uniform1f(dprLocation, dpr);
+                // Resizing clears the drawing buffer; repaint the still frame for reduced motion.
+                if (document.documentElement.hasAttribute('data-reduce-motion')) {
+                    gl.uniform1f(timeLocation, 0.0);
+                    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                }
             }
 
             window.addEventListener('resize', resizeCanvas);
@@ -307,6 +300,12 @@ const topoFieldSource = `<!DOCTYPE html>
 
             let startTime = performance.now();
             function render(time) {
+                // Reduced motion: paint one static frame and never start the loop.
+                if (document.documentElement.hasAttribute('data-reduce-motion')) {
+                    gl.uniform1f(timeLocation, 0.0);
+                    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                    return;
+                }
                 gl.uniform1f(timeLocation, (time - startTime) * 0.001);
                 gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
                 requestAnimationFrame(render);
@@ -388,6 +387,26 @@ function useAutomaticMode(enabled: boolean) {
   return autoMode;
 }
 
+/** Mirrors <html data-reduce-motion> (set by the a11y panel) into React state. */
+function useReduceMotion() {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return undefined;
+    const root = document.documentElement;
+    const sync = () => setReduced(root.hasAttribute("data-reduce-motion"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["data-reduce-motion"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return reduced;
+}
+
 function patchTopoField(
   source: string,
   {
@@ -409,16 +428,12 @@ function patchTopoField(
     // Additive white-on-black does not invert cleanly — mix paper toward ink by line strength.
     next = next
       .replace(
-        "gridLines = clamp(gridLines, 0.0, 1.0) * 0.12;",
-        "gridLines = clamp(gridLines, 0.0, 1.0) * 0.55;",
-      )
-      .replace(
         "float topoLines = smoothstep(0.02, 0.00, triangleWave) * 0.45;",
         "float topoLines = smoothstep(0.03, 0.00, triangleWave) * 0.95;",
       )
       .replace(
-        "vec3 color = vec3(0.0);\n                    color += vec3(1.0) * gridLines;\n                    color += vec3(1.0) * topoLines;",
-        "vec3 paper = vec3(0.933, 0.945, 0.965);\n                    vec3 ink = vec3(0.12, 0.14, 0.18);\n                    float lines = clamp(gridLines + topoLines, 0.0, 1.0);\n                    vec3 color = mix(paper, ink, lines);",
+        "vec3 color = vec3(0.0);\n                    color += vec3(1.0) * topoLines;",
+        "vec3 paper = vec3(0.933, 0.945, 0.965);\n                    vec3 ink = vec3(0.12, 0.14, 0.18);\n                    float lines = clamp(topoLines, 0.0, 1.0);\n                    vec3 color = mix(paper, ink, lines);",
       );
   }
   return next;
@@ -428,6 +443,7 @@ function buildFocusedDocument(knobs: {
   mode: TopoFieldMode;
   length: number;
   density: number;
+  reduceMotion: boolean;
 }) {
   const background = knobs.mode === "light" ? LIGHT_PAPER : "#000000";
   const patched = patchTopoField(topoFieldSource, knobs);
@@ -508,15 +524,23 @@ body[data-threeui-ready] > [data-threeui-role] { visibility: visible !important;
 </script>`;
 
   return patched
+    .replace(
+      /<html([^>]*)>/i,
+      `<html$1${knobs.reduceMotion ? ' data-reduce-motion="true"' : ""}>`,
+    )
     .replace(/<head([^>]*)>/i, `<head$1>${controlScript}${focusStyle}`)
     .replace(/<\/body>/i, `${focusScript}</body>`);
 }
 
 /**
- * TopoField — an isolated, full-bleed animated WebGL background: a faint 48px grid plus
- * ultra-thin contour ("topographic") lines drawn from 2D simplex noise, drifting slowly over
- * time. Ships as a sandboxed iframe (matching the source's isolation technique) so the shader's
- * own script/canvas loop stays completely self-contained.
+ * TopoField — an isolated, full-bleed animated WebGL background: ultra-thin contour
+ * ("topographic") lines drawn from 2D simplex noise, drifting slowly over time. Ships as a
+ * sandboxed iframe (matching the source's isolation technique) so the shader's own
+ * script/canvas loop stays completely self-contained.
+ *
+ * When <html data-reduce-motion="true"> is set, the document is rebuilt with the attribute on
+ * its own <html> element, and the render loop paints a single static frame instead of
+ * scheduling requestAnimationFrame.
  */
 export default function TopoField({
   mode = "dark",
@@ -532,6 +556,7 @@ export default function TopoField({
 }: TopoFieldProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const automaticMode = useAutomaticMode(mode === "auto");
+  const reduceMotion = useReduceMotion();
   const resolvedMode: TopoFieldMode =
     mode === "auto" ? automaticMode : mode === "light" ? "light" : "dark";
   const background = resolvedMode === "light" ? LIGHT_PAPER : "#000000";
@@ -551,8 +576,9 @@ export default function TopoField({
         mode: resolvedMode,
         length: safeLength,
         density: safeDensity,
+        reduceMotion,
       }),
-    [resolvedMode, safeLength, safeDensity],
+    [resolvedMode, safeLength, safeDensity, reduceMotion],
   );
 
   useEffect(() => {

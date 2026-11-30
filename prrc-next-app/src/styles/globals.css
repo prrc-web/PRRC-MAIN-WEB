@@ -40,9 +40,8 @@ html {
    transition on the site. Not scoped to a media query: it must override the
    OS setting in both directions. */
 html[data-reduce-motion='true'] * {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transition: none !important;
   scroll-behavior: auto !important;
 }
 
@@ -50,9 +49,8 @@ html[data-reduce-motion='true'] * {
    drawn with ::before/::after need the same treatment. */
 html[data-reduce-motion='true'] *::before,
 html[data-reduce-motion='true'] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  animation: none !important;
+  transition: none !important;
 }
 
 /* ---------------------------------------------------------------------

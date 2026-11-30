@@ -33,8 +33,8 @@ const ResearchGroupCards: React.FC<ResearchGroupCardsProps> = ({
 
           <div className="relative flex h-full flex-col p-2 sm:p-6 lg:p-2">
             {/* switch2 is 3.26:1 on White Sands; switch2-dark is 4.73:1. On hover
-                the black scrim takes over, so the bright teal comes back. */}
-            <p className="shrink-0 type-title text-sm tracking-widest text-switch2-dark group-hover:text-switch1 group-focus-visible:text-switch1">
+                the black scrim takes over, so the brand turquoise comes back. */}
+            <p className="shrink-0 type-title text-sm tracking-widest text-switch2-dark group-hover:text-switch2 group-focus-visible:text-switch2">
               {title}
             </p>
 
@@ -46,7 +46,7 @@ const ResearchGroupCards: React.FC<ResearchGroupCardsProps> = ({
             <div className="mt-auto pb-1 pt-8">
               {/* Added group-focus-visible so the text appears if tabbed to */}
               <div className="translate-y-2 transform opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                <div className="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-switch2-dark group-hover:text-switch1 group-focus-visible:text-switch1">
+                <div className="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-switch2-dark group-hover:text-switch2 group-focus-visible:text-switch2">
                   <span>See more</span>
                   <span
                     aria-hidden="true"
