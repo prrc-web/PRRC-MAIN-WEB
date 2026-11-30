@@ -20,6 +20,19 @@ export interface ResearchGroup {
   description: string;
   /** Filler until real group artwork exists. */
   imageUrl: string;
+  /**
+   * PDFs, data sheets and reports the group publishes.
+   *
+   * CMS HOOK — `documents` and `galleryImages` are reserved for the upcoming
+   * Payload `research-groups` collection (specs/assessment-future-improvements.md
+   * §9.1). Nothing renders them yet, so every record ships an empty array: the
+   * shape is final before the CMS swap, and the group page's reserved sections
+   * can start reading them without another migration. Optional here so a
+   * half-filled CMS document can never break the build.
+   */
+  documents?: { title: string; fileUrl: string }[];
+  /** Additional photos beyond `imageUrl`. Same CMS hook as `documents`. */
+  galleryImages?: string[];
   /** References RESEARCH_TAGS slugs. Browse vocabulary — broad, shared, external. */
   tagSlugs: string[];
   /**
@@ -45,6 +58,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Formulates and develops alkali surfactant polymer (ASP) treatments for enhanced recovery of oil and evaluates existing ASP treatments.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: ['oil-gas'],
     keywords: [
       'ASP',
@@ -66,6 +81,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Studies carbon storage in geologic formations, improving conformance control and sweep efficiency in CO2 flooding, injectivity changes associated with water alternating with gas injection (WAG) and improved modeling of CO2 foam-enhancing processes and WAG injection.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: ['carbon-management', 'oil-gas'],
     keywords: [
       'CO2 flooding',
@@ -94,6 +111,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'A research group at the PRRC. Its overview and current projects will be published here as the group provides them.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: [
       'energy-systems-grid',
       'critical-minerals-mining',
@@ -109,6 +128,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Makes public data available in intuitive and user-friendly formats and works with other organizations to provide information about new or under-used technologies available to the independent oil and gas community.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: ['outreach-technology-transfer', 'energy-policy-economics'],
     keywords: [
       'public data',
@@ -126,6 +147,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Studies surface and interfacial properties of crude oils, wettability alteration and crude oil/brine/rock interactions, stability of asphaltenes, and the effects of surfactants used in core cleaning on wettability assessment.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: ['advanced-materials', 'geology-geosciences'],
     keywords: [
       'petrophysics',
@@ -149,6 +172,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Pursues advanced methods of treating oilfield produced water through innovative membrane technology.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: ['water-environment'],
     keywords: [
       'produced water',
@@ -167,6 +192,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Develops new technologies using computational intelligence, geostatistics and fuzzy logic to solve the unique problems encountered in reservoir characterization and numerical simulation of oil and gas reservoirs using data of all scales.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: [
       'data-science-ai',
       'geology-geosciences',
@@ -196,6 +223,8 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
     description:
       'Performs research and development to improve reservoir sweep efficiency and reduce saltwater production during oil and gas recovery operations.',
     imageUrl: FILLER_IMAGE,
+    documents: [],
+    galleryImages: [],
     tagSlugs: ['oil-gas', 'water-environment'],
     keywords: [
       'sweep efficiency',
