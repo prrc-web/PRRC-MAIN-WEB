@@ -20,7 +20,9 @@ const StaffCard: React.FC<StaffCardProps> = ({ member }) => {
 
   return (
     <div className="h-[30rem] w-full border-0">
-      <a href="#" className="group relative block h-full bg-whiteSands">
+      <a
+        href={`/StaffPage/${member.id}`}
+        className="group relative block h-full bg-whiteSands">
         <div className="relative h-full w-full overflow-hidden">
           {/* Card backdrop: PRRC logo (WhiteBG) fills the card behind the text. */}
           <img
