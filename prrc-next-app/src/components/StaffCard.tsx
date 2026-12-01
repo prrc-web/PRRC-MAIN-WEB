@@ -5,10 +5,11 @@ import type { StaffMember } from '../data/staff';
  * One staff card, driven entirely by a `StaffMember`.
  *
  * The markup is the card that `components/StaffCards/*` and
- * `components/AdminCards/*` each duplicated by hand — same classes, same
- * backdrop, same hover reveal — so replacing nineteen copies with this changes
- * no pixels. The only intended difference is that `description` is optional:
- * a member without hover copy renders an empty reveal instead of "undefined".
+ * `components/AdminCards/*` each duplicated by hand (both folders since
+ * deleted) — same classes, same backdrop, same hover reveal — so replacing
+ * nineteen copies with this changed no pixels. The only intended difference is
+ * that `description` is optional: a member without hover copy renders an empty
+ * reveal instead of "undefined".
  */
 interface StaffCardProps {
   member: StaffMember;
