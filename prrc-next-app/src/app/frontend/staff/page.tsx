@@ -1,7 +1,7 @@
 import React from 'react';
 import { getPayload } from 'payload';
 import config from '@payload-config';
-import { StaffCard } from '@/components/StaffCard';
+import { StaffCard } from '@/components/cms/StaffCard';
 
 export default async function StaffPage() {
   const payload = await getPayload({ config });

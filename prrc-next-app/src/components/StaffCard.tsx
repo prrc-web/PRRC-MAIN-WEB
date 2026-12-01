@@ -1,45 +1,67 @@
 import React from 'react';
-import { Media, Staff } from '@/payload-types';
+import type { StaffMember } from '../data/staff';
 
-export const StaffCard = ({ data }: { data: Staff }) => {
-  const headshot = data.headshot as Media | null;
-  const imageUrl = headshot?.url || '/prrcblankuser.jpeg';
+/**
+ * One staff card, driven entirely by a `StaffMember`.
+ *
+ * The markup is the card that `components/StaffCards/*` and
+ * `components/AdminCards/*` each duplicated by hand — same classes, same
+ * backdrop, same hover reveal — so replacing nineteen copies with this changes
+ * no pixels. The only intended difference is that `description` is optional:
+ * a member without hover copy renders an empty reveal instead of "undefined".
+ */
+interface StaffCardProps {
+  member: StaffMember;
+}
+
+const StaffCard: React.FC<StaffCardProps> = ({ member }) => {
+  const { name, role, description } = member;
 
   return (
-    <div className="group relative overflow-hidden bg-whiteSands border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition-all flex flex-col h-full">
-      {/* Card backdrop: PRRC logo (WhiteBG) fills the card behind the content. */}
-      <img
-        src="/PRRC-Logo-WhiteBG.png"
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-contain"
-      />
-      {/* 85% black scrim over the backdrop, fades in on hover. */}
-      <div className="pointer-events-none absolute inset-0 bg-black/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="relative flex p-4 gap-4 items-start">
-        <img 
-          src={imageUrl} 
-          alt={data.name} 
-          className="w-20 h-20 rounded-full object-cover border-2 border-gray-100"
-        />
-        <div>
-          <h3 className="text-lg font-bold text-gray-900 transition-colors duration-300 group-hover:text-white">{data.name}</h3>
-          <p className="text-sm font-medium text-blue-800 transition-colors duration-300 group-hover:text-white">{data.title}</p>
-          <p className="text-xs text-gray-500 uppercase tracking-wide mt-1 transition-colors duration-300 group-hover:text-white">{data.position}</p>
-        </div>
-      </div>
-      <div className="relative px-4 pb-4 mt-auto">
-        <div className="pt-3 border-t border-gray-100 text-sm space-y-1 transition-colors duration-300 group-hover:text-white">
-            <div className="flex items-center gap-2 text-gray-600 transition-colors duration-300 group-hover:text-white">
-                <span>📧</span> <a href={`mailto:${data.contactInfo?.email}`} className="hover:text-blue-600">{data.contactInfo?.email}</a>
-            </div>
-            {data.contactInfo?.phone && (
-                <div className="flex items-center gap-2 text-gray-600 transition-colors duration-300 group-hover:text-white">
-                    <span>📞</span> {data.contactInfo.phone}
+    <div className="h-[30rem] w-full border-0">
+      <a href="#" className="group relative block h-full bg-whiteSands">
+        <div className="relative h-full w-full overflow-hidden">
+          {/* Card backdrop: PRRC logo (WhiteBG) fills the card behind the text. */}
+          <img
+            src="/PRRC-Logo-WhiteBG.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+          />
+          {/* 85% black scrim over the backdrop, fades in on hover. */}
+          <div className="pointer-events-none absolute inset-0 bg-black/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+          <div className="relative flex h-full flex-col p-2 sm:p-6 lg:p-2">
+            <p className="shrink-0 text-sm font-medium uppercase tracking-widest text-switch2">
+              {role}
+            </p>
+
+            <p className="shrink-0 text-l font-bold text-oreBlue transition-colors duration-300 group-hover:text-white sm:text-2xl">
+              {name}
+            </p>
+
+            <div className="mt-auto pb-1 pt-8">
+              <div className="translate-y-2 transform opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-switch2">
+                  See more
+                  <span
+                    aria-hidden="true"
+                    className="block transition-all group-hover:ms-0.5 rtl:rotate-180">
+                    &rarr;
+                  </span>
                 </div>
-            )}
+                {description && (
+                  <p className="line-clamp-2 pt-1 text-sm text-oreBlue transition-colors duration-300 group-hover:text-white">
+                    {description}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </a>
     </div>
   );
 };
+
+export default StaffCard;

@@ -143,7 +143,7 @@ export const RESEARCH_GROUPS: ResearchGroup[] = [
   {
     slug: 'petrophysics',
     title: 'Petrophysics and Surface Chemistry',
-    leadScientist: 'Tian Fan',
+    leadScientist: 'Tianguang Fan, M.S.',
     description:
       'Studies surface and interfacial properties of crude oils, wettability alteration and crude oil/brine/rock interactions, stability of asphaltenes, and the effects of surfactants used in core cleaning on wettability assessment.',
     imageUrl: FILLER_IMAGE,
