@@ -127,10 +127,14 @@ const StaffProfilePage = ({ member }: { member: StaffMember }) => {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
           {/* ── Sidebar ─────────────────────────────────────────────────── */}
           <aside aria-label="Contact details" className={`${CARD} self-start`}>
+            {/* Fixed square frame. `contain`, not `cover`: placeholders are
+                wide/tall logos of varying aspect and cropping them reads as a
+                broken image. Swap to `object-cover` once every record carries a
+                real square headshot. */}
             <img
               src={imageUrl}
               alt={name}
-              className="aspect-square w-full rounded-lg bg-whiteSands object-contain p-2"
+              className="aspect-square w-full rounded-lg object-contain"
             />
 
             <h2 className="type-header mt-6 text-2xl text-whiteSands">{name}</h2>

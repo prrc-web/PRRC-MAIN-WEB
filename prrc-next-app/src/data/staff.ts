@@ -55,7 +55,13 @@ export interface StaffMember {
   email?: string;
   phone?: string;
   office?: string;
-  /** A PDF path/URL; the profile page only renders the button when this is set. */
+  /**
+   * A PDF path/URL. The profile page renders the "Download Resume" button only
+   * when this is set, so adding a PDF to `/public/documents/resumes/` and
+   * pointing here (e.g. `/documents/resumes/guoyin-zhang.pdf`) is the whole
+   * wiring job — no component change needed. Remove the field to hide the
+   * button again.
+   */
   resumeUrl?: string;
   /** One entry per degree or post, printed as bullets. */
   education?: string[];
@@ -79,7 +85,7 @@ export const STAFF_MEMBERS: StaffMember[] = [
     id: 'jennifer-raney',
     name: 'Jennifer Raney',
     role: 'Deputy Director',
-    imageUrl: '/PRRClogolightoldtransparent.png',
+    imageUrl: '/raney.jpg',
     description:
       'Background in carbon capture, utilization, and storage (CCUS) projects and U.S. EPA Class VI...',
     isAdmin: true,
@@ -127,7 +133,7 @@ export const STAFF_MEMBERS: StaffMember[] = [
     id: 'jim-mclemore',
     name: 'Jim McLemore',
     role: 'Coordinator Instrument Technician III',
-    imageUrl: '/PRRClogolightoldtransparent.png',
+    imageUrl: '/jmclemore.jpg',
     description:
       'Jim McLemore provides technical laboratory support to all PRRC research groups, including design and...',
     isAdmin: true,
