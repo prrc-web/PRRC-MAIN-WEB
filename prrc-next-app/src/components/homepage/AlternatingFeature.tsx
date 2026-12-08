@@ -76,7 +76,13 @@ export default function AlternatingFeature({
       </div>
 
       <div className={reversed ? 'lg:order-1' : undefined}>
-        {media ?? <MediaPlaceholder icon={icon} label={title} />}
+        {media ? (
+          /* Fixed 16:10 crop so a real photo takes the identical footprint the
+             placeholder reserved — swap the file, not the layout. */
+          <div className="aspect-[16/10] w-full overflow-hidden rounded-lg">{media}</div>
+        ) : (
+          <MediaPlaceholder icon={icon} label={title} />
+        )}
       </div>
     </div>
   );

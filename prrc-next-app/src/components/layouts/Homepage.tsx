@@ -133,6 +133,7 @@ const FEATURES = [
     href: '/ResearchPage',
     ctaLabel: 'See Research',
     icon: ResearchIcon,
+    media: <img src="/research-microscope.png" alt="Microscope" className="h-full w-full object-cover" />,
   },
   {
     title: 'Meet Our Staff',
@@ -140,6 +141,13 @@ const FEATURES = [
     href: '/StaffPage',
     ctaLabel: 'See Staff',
     icon: StaffIcon,
+    media: (
+      <img
+        src="/NMT-Welcome.png"
+        alt="New Mexico Tech Welcome Sign"
+        className="h-full w-full object-cover"
+      />
+    ),
   },
   {
     title: 'Education & Student Research',
@@ -147,6 +155,7 @@ const FEATURES = [
     href: '/EducationPage',
     ctaLabel: 'See Education',
     icon: EducationIcon,
+    media: <img src="/Outreach.png" alt="Student Outreach" className="h-full w-full object-cover" />,
   },
   {
     title: 'Publication Library',
