@@ -1,19 +1,18 @@
 import React from 'react';
-import Link from 'next/link';
 import TopoField from '../backgrounds/TopoField';
+import AlternatingFeature from '../homepage/AlternatingFeature';
 import { MOCK_NEWS } from '../../data/news';
 
 /**
  * Homepage.
  *
- * Order: topographic hero (title + Our Focus) → Objectives → three alternating
- * CTA cards → news grid. Sections sit on the body's own Ore Blue + topography
- * canvas (painted once in globals.css), so page shells stay `bg-transparent`
- * everywhere and the pattern reads as one continuous surface.
+ * Order: centred topographic hero → research areas → five alternating feature
+ * cards → news. Sections sit on the body's own Ore Blue + topography canvas
+ * (painted once in globals.css), so page shells stay `bg-transparent` and the
+ * pattern reads as one continuous surface.
  *
- * The CTA artwork is deliberately a generated placeholder rather than a photo:
- * real screenshots drop in by replacing <PlaceholderGraphic> with an <img> of
- * the same aspect ratio, so the grid does not need re-tuning later.
+ * Reuses the research hero's `lg:h-screen` + `py-32` measure so the homepage
+ * and research pages open at the same height.
  */
 
 const BOTTOM_FADE_MASK = 'linear-gradient(to bottom, #000 78%, transparent 100%)';
@@ -25,8 +24,7 @@ const FOCUS =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-whiteSands focus-visible:ring-offset-2 focus-visible:ring-offset-oreBlue';
 
 // --- Icons ------------------------------------------------------------------
-// Simple 24px line icons; all inherit `currentColor` so a single text-switch2
-// on the wrapper tints them.
+// Simple 24px line icons; all inherit `currentColor`.
 
 type IconProps = { className?: string };
 
@@ -40,34 +38,12 @@ const iconProps = {
   'aria-hidden': true,
 };
 
-const ChallengesIcon = ({ className = 'h-6 w-6' }: IconProps) => (
+const GroupsIcon = ({ className = 'h-6 w-6' }: IconProps) => (
   <svg {...iconProps} className={className}>
-    <circle cx="12" cy="12" r="8" />
-    <circle cx="12" cy="12" r="3" />
-    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-  </svg>
-);
-
-const DataIcon = ({ className = 'h-6 w-6' }: IconProps) => (
-  <svg {...iconProps} className={className}>
-    <ellipse cx="12" cy="6" rx="8" ry="3" />
-    <path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
-    <path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
-  </svg>
-);
-
-const InfrastructureIcon = ({ className = 'h-6 w-6' }: IconProps) => (
-  <svg {...iconProps} className={className}>
-    <path d="M3 21h18" />
-    <path d="M6 21V9l6-4 6 4v12" />
-    <path d="M10 21v-6h4v6" />
-  </svg>
-);
-
-const TransferIcon = ({ className = 'h-6 w-6' }: IconProps) => (
-  <svg {...iconProps} className={className}>
-    <path d="M4 8h13l-3-3" />
-    <path d="M20 16H7l3 3" />
+    <circle cx="12" cy="6" r="2.4" />
+    <circle cx="5" cy="17" r="2.4" />
+    <circle cx="19" cy="17" r="2.4" />
+    <path d="M10.4 7.6 6.4 15M13.6 7.6l4 7.4M7.4 17h9.2" />
   </svg>
 );
 
@@ -87,6 +63,14 @@ const StaffIcon = ({ className = 'h-6 w-6' }: IconProps) => (
   </svg>
 );
 
+const EducationIcon = ({ className = 'h-6 w-6' }: IconProps) => (
+  <svg {...iconProps} className={className}>
+    <path d="M12 4 3 8.5l9 4.5 9-4.5Z" />
+    <path d="M7 11v5c0 1.6 2.2 3 5 3s5-1.4 5-3v-5" />
+    <path d="M21 8.5v5" />
+  </svg>
+);
+
 const LibraryIcon = ({ className = 'h-6 w-6' }: IconProps) => (
   <svg {...iconProps} className={className}>
     <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5Z" />
@@ -94,82 +78,81 @@ const LibraryIcon = ({ className = 'h-6 w-6' }: IconProps) => (
   </svg>
 );
 
-const ArrowIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true" className="h-4 w-4">
-    <path d="M5 12h13m0 0-5-5m5 5-5 5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+// --- Content ----------------------------------------------------------------
 
-// --- Building blocks --------------------------------------------------------
-
-/**
- * Stand-in for a screenshot: same 16:10 box the real image will occupy, a dotted
- * field and an icon that suggests the section. Swap the whole element for an
- * <img className="aspect-[16/10] w-full rounded-lg object-cover"> later.
- */
-const PlaceholderGraphic = ({
-  icon: Icon,
-  label,
-}: {
-  icon: (props: IconProps) => React.ReactElement;
-  label: string;
-}) => (
-  <div
-    role="img"
-    aria-label={`${label} — image placeholder`}
-    className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-lg border border-cloudCircuit/15 bg-switch2/10">
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgba(216,226,231,0.22)_1px,transparent_0)] [background-size:18px_18px]"
-    />
-    <span className="relative flex h-20 w-20 items-center justify-center rounded-full border border-cloudCircuit/25 bg-oreBlue/70 text-switch2">
-      <Icon className="h-9 w-9" />
-    </span>
-    <span className="type-title absolute bottom-3 left-4 text-[10px] text-cloudCircuit/50">
-      Image placeholder
-    </span>
-  </div>
-);
-
-const PrimaryLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link
-    href={href}
-    className={`type-subheader inline-flex items-center gap-2 rounded-lg bg-quantumBlue px-6 py-3 text-sm text-white transition-colors hover:bg-quantumBlue/85 ${FOCUS}`}>
-    {children}
-    <ArrowIcon />
-  </Link>
-);
-
-const OBJECTIVES = [
-  { title: 'Addressing Key Technical Challenges', icon: ChallengesIcon },
-  { title: 'Facilitating Data Collection, Sharing, and Analysis', icon: DataIcon },
-  { title: 'Evaluating Regional Infrastructure', icon: InfrastructureIcon },
-  { title: 'Promoting Regional Technology Transfer', icon: TransferIcon },
+const RESEARCH_AREAS = [
+  {
+    title: 'Oil & Gas Recovery',
+    body: 'Enhanced recovery, unconventional resources, and production optimization.',
+  },
+  {
+    title: 'Subsurface Science & Engineering',
+    body: 'Reservoir characterization, geochemistry, petrophysics, and simulation.',
+  },
+  {
+    title: 'Carbon Capture, Utilization & Storage',
+    body: 'CO₂ capture, utilization, geological storage, and monitoring.',
+  },
+  {
+    title: 'Geothermal Energy',
+    body: 'Resource exploration, characterization, and development.',
+  },
+  {
+    title: 'Water & Energy Nexus',
+    body: 'Produced water characterization, treatment, reuse, and resource management.',
+  },
+  {
+    title: 'Emissions & Environmental Monitoring',
+    body: 'Methane detection, emissions quantification, mitigation, and MRV.',
+  },
+  {
+    title: 'Critical Minerals & Resource Recovery',
+    body: 'Resource characterization, mineral extraction, separation, and recovery technologies.',
+  },
+  {
+    title: 'Energy Data & Computational Science',
+    body: 'Data analytics, artificial intelligence, geospatial analysis, and modeling.',
+  },
+  {
+    title: 'Energy Systems, Policy & Technology Transfer',
+    body: 'Integrated energy systems, infrastructure, regulatory support, and industry services.',
+  },
 ];
 
-const CTA_SECTIONS = [
+const FEATURES = [
   {
-    id: 'research',
-    title: 'Our Research',
-    body: 'Nine groups work across enhanced oil recovery, carbon capture and storage, geothermal, produced water and the subsurface science that connects them. Each group page lists its people, its projects and the publications that came out of them.',
+    title: 'Explore Our Research Groups',
+    body: 'Our nine research groups bring together multidisciplinary expertise to advance scientific knowledge and address real-world energy challenges.',
     href: '/ResearchPage',
-    label: 'See Research',
+    ctaLabel: 'See Research Groups',
+    icon: GroupsIcon,
+  },
+  {
+    title: 'Our Research',
+    body: 'Discover our research projects, scientific capabilities, laboratory facilities, and field-scale applications across the energy sector.',
+    href: '/ResearchPage',
+    ctaLabel: 'See Research',
     icon: ResearchIcon,
   },
   {
-    id: 'staff',
     title: 'Meet Our Staff',
-    body: 'Researchers, engineers, technicians and administrators \u2014 the people who run the laboratories, the field pilots and the reporting that keeps a fifty-year-old research center moving.',
+    body: 'Meet the professionals advancing research and innovation at the PRRC.',
     href: '/StaffPage',
-    label: 'See Staff',
+    ctaLabel: 'See Staff',
     icon: StaffIcon,
   },
   {
-    id: 'publications',
+    title: 'Education & Student Research',
+    body: 'We support the next generation of energy professionals through hands-on research, academic collaboration across New Mexico Tech, and international partnerships.',
+    href: '/EducationPage',
+    ctaLabel: 'See Education',
+    icon: EducationIcon,
+  },
+  {
     title: 'Publication Library',
-    body: 'The center\u2019s output, from conference papers to final reports, going back decades. Browse by year, by author or by research group.',
+    body: 'Browse our collection of technical papers, reports, and publications.',
     href: '/PublicationsPage',
-    label: 'See Publications',
+    ctaLabel: 'Browse Publications',
     icon: LibraryIcon,
   },
 ];
@@ -183,87 +166,70 @@ const formatDate = (iso: string) =>
 export default function Homepage() {
   return (
     <>
-      {/* ── Hero + Our Focus ───────────────────────────────────────────── */}
+      {/* ── Hero ───────────────────────────────────────────────────────── */}
       <section
-        className="relative w-full"
+        className="relative flex w-full items-center lg:h-screen"
         style={{ WebkitMaskImage: BOTTOM_FADE_MASK, maskImage: BOTTOM_FADE_MASK }}>
         <TopoField className="absolute inset-0 h-full w-full" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-black/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/10" />
 
-        <div className={`relative z-20 pb-20 pt-36 sm:pt-44 lg:pb-28 lg:pt-48 ${SHELL}`}>
-          <p className="type-title text-xs text-switch2 sm:text-sm">A Division of New Mexico Tech</p>
+        <div className="relative z-20 mx-auto w-full max-w-3xl px-4 pb-24 pt-36 text-center sm:px-6 sm:py-24 lg:px-8 lg:py-32">
+          <p className="type-title text-xs text-switch2 sm:text-sm">
+            A division of New Mexico Tech
+          </p>
 
-          <h1 className="type-header mt-4 max-w-4xl text-balance text-4xl text-whiteSands sm:text-5xl lg:text-6xl">
+          <h1 className="type-header mt-4 text-balance text-4xl text-whiteSands sm:text-5xl lg:text-6xl">
             Petroleum Recovery Research Center
           </h1>
 
-          <div className="mt-12 max-w-3xl border-l-2 border-switch2 pl-6 sm:mt-14">
-            <h2 className="type-title text-sm text-whiteSands">Our Focus</h2>
-            <p className="mt-4 text-pretty text-base/relaxed text-cloudCircuit sm:text-lg/relaxed">
-              The PRRC&rsquo;s research includes improved methods of enhanced oil and gas recovery
-              and diversified energy technologies related to the oil and gas industry. Our research
-              direction continues to evolve with New Mexico&rsquo;s industry.
-            </p>
-          </div>
+          <h2 className="type-header mt-6 text-balance text-2xl text-whiteSands sm:text-3xl">
+            Advancing Energy Research and Innovation
+          </h2>
+
+          <p className="type-subheader mx-auto mt-4 max-w-xl text-pretty text-base text-cloudCircuit sm:text-lg/relaxed">
+            Applied science, engineering and technology for a changing energy landscape.
+          </p>
         </div>
       </section>
 
-      {/* ── Objectives ─────────────────────────────────────────────────── */}
-      <section aria-labelledby="objectives-heading" className={`py-20 lg:py-24 ${SHELL}`}>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <h2
-              id="objectives-heading"
-              className="type-header text-3xl text-whiteSands sm:text-4xl">
-              Objectives of the PRRC
-            </h2>
-            <p className="mt-6 text-pretty text-base/relaxed text-cloudCircuit sm:text-lg/relaxed">
-              In order to sustain a diversified program, the PRRC&rsquo;s research continuously
-              expands to embrace important new areas. Currently these include membrane technology,
-              nanotechnology, and chemical/optics sensors &mdash; areas of study undertaken by our
-              newest research groups.
-            </p>
-            <p className="mt-4 text-pretty text-base/relaxed text-cloudCircuit sm:text-lg/relaxed">
-              That work runs on a simple premise: the problems are regional, so the solutions have
-              to be tested against real reservoirs, real water and real infrastructure.
-            </p>
-          </div>
+      {/* ── Research areas ─────────────────────────────────────────────── */}
+      <section aria-labelledby="research-areas-heading" className={`py-20 lg:py-24 ${SHELL}`}>
+        <div className="rounded-xl border border-cloudCircuit/20 bg-oreBlue p-6 sm:p-12">
+          <h2
+            id="research-areas-heading"
+            className="type-header text-3xl text-whiteSands sm:text-4xl">
+            Our Research Areas
+          </h2>
 
-          <ul className="space-y-4">
-            {OBJECTIVES.map(({ title, icon: Icon }) => (
-              <li
-                key={title}
-                className="flex items-center gap-4 rounded-xl border border-cloudCircuit/20 bg-oreBlue p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-switch2/30 bg-switch2/10 text-switch2">
-                  <Icon />
-                </span>
-                <span className="type-subheader text-base text-whiteSands sm:text-lg">{title}</span>
+          <p className="mt-6 max-w-3xl text-pretty text-base/relaxed text-cloudCircuit sm:text-lg/relaxed">
+            The Petroleum Recovery Research Center (PRRC) advances energy science, engineering, and
+            technology through applied research, education, and collaboration. We develop innovative
+            solutions to address New Mexico&rsquo;s and the nation&rsquo;s evolving energy needs.
+          </p>
+
+          <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {RESEARCH_AREAS.map((area) => (
+              <li key={area.title} className="border-t border-cloudCircuit/15 pt-4">
+                <h3 className="type-subheader text-base text-switch2 sm:text-lg">{area.title}</h3>
+                <p className="mt-2 text-pretty text-sm/relaxed text-cloudCircuit sm:text-base/relaxed">
+                  {area.body}
+                </p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* ── Research / Staff / Publications ────────────────────────────── */}
-      <section aria-label="Explore the PRRC" className={`space-y-6 pb-20 sm:space-y-8 lg:pb-24 ${SHELL}`}>
-        {CTA_SECTIONS.map(({ id, title, body, href, label, icon }, index) => (
-          <div
-            key={id}
-            className="grid items-center gap-8 rounded-xl border border-cloudCircuit/20 bg-oreBlue p-6 sm:p-12 lg:grid-cols-2 lg:gap-14">
-            <div className={index % 2 === 1 ? 'lg:order-2' : undefined}>
-              <h2 className="type-header text-2xl text-whiteSands sm:text-3xl">{title}</h2>
-              <p className="mt-4 text-pretty text-base/relaxed text-cloudCircuit sm:text-lg/relaxed">
-                {body}
-              </p>
-              <div className="mt-8">
-                <PrimaryLink href={href}>{label}</PrimaryLink>
-              </div>
-            </div>
-
-            <div className={index % 2 === 1 ? 'lg:order-1' : undefined}>
-              <PlaceholderGraphic icon={icon} label={title} />
-            </div>
-          </div>
+      {/* ── Feature cards ──────────────────────────────────────────────── */}
+      <section
+        aria-label="Explore the PRRC"
+        className={`space-y-6 pb-20 sm:space-y-8 lg:pb-24 ${SHELL}`}>
+        {FEATURES.map((feature, index) => (
+          <AlternatingFeature
+            key={feature.title}
+            {...feature}
+            reversed={index % 2 === 1}
+          />
         ))}
       </section>
 
@@ -271,7 +237,7 @@ export default function Homepage() {
       <section aria-labelledby="news-heading" className={`pb-24 lg:pb-32 ${SHELL}`}>
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="news-heading" className="type-header text-3xl text-whiteSands sm:text-4xl">
-            View our latest news
+            Latest News &amp; Events
           </h2>
           <p className="type-subheader mt-4 text-base text-cloudCircuit sm:text-lg">
             Discover the results of our recent efforts.
@@ -299,9 +265,7 @@ export default function Homepage() {
                     {item.title}
                   </h3>
                   <p className="mt-2 line-clamp-3 text-sm text-cloudCircuit">{item.excerpt}</p>
-                  <time
-                    dateTime={item.date}
-                    className="mt-auto pt-4 text-xs text-cloudCircuit/60">
+                  <time dateTime={item.date} className="mt-auto pt-4 text-xs text-cloudCircuit/60">
                     {formatDate(item.date)}
                   </time>
                 </div>
